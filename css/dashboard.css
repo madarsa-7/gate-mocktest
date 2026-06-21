@@ -1,0 +1,184 @@
+/* ═══════════════════════════════════════════════════════════
+   Dashboard Page Styles
+   ═══════════════════════════════════════════════════════════ */
+
+.dashboard-hero {
+  text-align: center;
+  padding: var(--sp-8) 0 var(--sp-4);
+}
+
+.dashboard-hero h1 {
+  font-size: var(--fs-4xl);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--sp-2);
+}
+
+.dashboard-hero p {
+  font-size: var(--fs-lg);
+  color: var(--text-tertiary);
+}
+
+/* Recovery Banner */
+.recovery-banner {
+  background: var(--bg-secondary);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4) var(--sp-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+  flex-wrap: wrap;
+}
+
+.recovery-banner-content {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.recovery-banner-icon {
+  font-size: 1.5rem;
+}
+
+/* Quick Actions */
+.quick-actions {
+  display: flex;
+  gap: var(--sp-4);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: var(--sp-8) 0;
+}
+
+.quick-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-6) var(--sp-8);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-decoration: none;
+  color: var(--text-primary);
+  min-width: 160px;
+  font-family: var(--font-primary);
+}
+
+.quick-action-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.quick-action-btn .action-icon {
+  font-size: 2rem;
+}
+
+.quick-action-btn .action-label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+/* Subject Grid */
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--sp-3);
+}
+
+.subject-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.subject-card:hover {
+  background: var(--bg-hover);
+  border-color: var(--primary);
+  transform: translateX(4px);
+}
+
+.subject-card-name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.subject-card-count {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  background: var(--bg-primary);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+/* Recent Tests */
+.recent-test-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border-secondary);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: background var(--transition-fast);
+}
+
+.recent-test-item:hover {
+  background: var(--bg-hover);
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.recent-test-item:last-child {
+  border-bottom: none;
+}
+
+.recent-test-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recent-test-score {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-semibold);
+  text-align: right;
+}
+
+/* Subject Filter Grid in Modal */
+.subject-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--sp-2);
+  max-height: 250px;
+  overflow-y: auto;
+  padding: var(--sp-2);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 768px) {
+  .quick-actions {
+    gap: var(--sp-3);
+  }
+  .quick-action-btn {
+    padding: var(--sp-4) var(--sp-6);
+    min-width: 140px;
+  }
+}

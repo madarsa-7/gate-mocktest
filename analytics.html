@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GATE DA 2027 Analytics Dashboard — Track your progress, subject-wise accuracy, and performance trends.">
+    <meta name="theme-color" content="#0f1117">
+    <title>Analytics · GATE DA 2027</title>
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/analytics.css">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <div class="page-container" id="analytics-container">
+        <!-- Summary Cards -->
+        <div class="section">
+            <div class="section-header">
+                <h1 class="section-title"><span class="icon">📊</span> Analytics Dashboard</h1>
+            </div>
+            <div id="analytics-summary">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+
+        <!-- Score Trend Chart -->
+        <div class="chart-container animate-fade-in-up delay-1">
+            <div class="chart-header">
+                <h3 class="chart-title">📈 Score Trend</h3>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="chart-score-trend"></canvas>
+            </div>
+        </div>
+
+        <!-- Two-Column Charts -->
+        <div class="charts-grid">
+            <!-- Subject Accuracy -->
+            <div class="chart-container animate-fade-in-up delay-2">
+                <div class="chart-header">
+                    <h3 class="chart-title">📚 Subject-wise Accuracy</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="chart-subject-accuracy"></canvas>
+                </div>
+            </div>
+
+            <!-- Question Type Performance -->
+            <div class="chart-container animate-fade-in-up delay-3">
+                <div class="chart-header">
+                    <h3 class="chart-title">🎯 Question Type Performance</h3>
+                </div>
+                <div class="chart-wrapper chart-wrapper-sm">
+                    <canvas id="chart-type-performance"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Over Time -->
+        <div class="chart-container animate-fade-in-up delay-4">
+            <div class="chart-header">
+                <h3 class="chart-title">🚀 Progress Over Time</h3>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="chart-progress"></canvas>
+            </div>
+        </div>
+
+        <!-- Topic-wise Breakdown -->
+        <div class="chart-container animate-fade-in-up delay-5">
+            <div class="chart-header">
+                <h3 class="chart-title">📝 Topic-wise Performance</h3>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="chart-topic"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+</html>

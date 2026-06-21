@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Import JSON question banks for GATE DA 2027 mock tests. Validates, detects duplicates, and auto-imports.">
+    <meta name="theme-color" content="#0f1117">
+    <title>Import Questions · GATE DA 2027</title>
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/import.css">
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <div class="page-container">
+        <div class="section">
+            <div class="section-header">
+                <h1 class="section-title"><span class="icon">📥</span> Import Questions</h1>
+                <button class="btn btn-secondary" onclick="downloadTemplate()" id="btn-download-template">
+                    📄 Download Template
+                </button>
+            </div>
+
+            <!-- Drop Zone -->
+            <div class="drop-zone" id="drop-zone">
+                <span class="drop-zone-icon">📁</span>
+                <div class="drop-zone-text">Drag & Drop your JSON file here</div>
+                <div class="drop-zone-hint">or click to browse · Supports .json files</div>
+            </div>
+            <input type="file" id="file-input" accept=".json" class="hidden">
+
+            <!-- Import Progress -->
+            <div id="import-progress" class="hidden mt-4"></div>
+
+            <!-- Import Results -->
+            <div id="import-results"></div>
+        </div>
+
+        <!-- Format Reference -->
+        <div class="section">
+            <div class="card">
+                <h3 class="card-title mb-4">📋 Expected JSON Format</h3>
+                <pre><code>{
+  "testName": "Machine Learning Mock Test 1",
+  "duration": 180,
+  "questions": [
+    {
+      "id": 1,
+      "type": "MCQ",        // MCQ | MSQ | NAT
+      "subject": "Machine Learning",
+      "topic": "Regression",
+      "marks": 1,            // 1 or 2
+      "negative": 0.33,      // Negative marks (auto-set if missing)
+      "question": "Which algorithm is supervised?",
+      "options": ["Linear Regression", "K-Means", "DBSCAN", "Apriori"],
+      "answer": "Linear Regression",     // String for MCQ, Array for MSQ, Number for NAT
+      "explanation": "Linear Regression is a supervised learning algorithm."
+    }
+  ]
+}</code></pre>
+                <div class="mt-4">
+                    <p class="text-sm text-secondary">
+                        <strong>Question Types:</strong>
+                        <span class="badge badge-primary ml-1">MCQ</span> Single correct with radio buttons ·
+                        <span class="badge badge-info ml-1">MSQ</span> Multiple correct with checkboxes ·
+                        <span class="badge badge-warning ml-1">NAT</span> Numerical answer with text input
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question Banks -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title"><span class="icon">📚</span> Question Banks</h2>
+            </div>
+            <div id="question-banks">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+
+        <!-- Data Backup & Restore -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title"><span class="icon">💾</span> Data Backup & Restore</h2>
+            </div>
+            <div class="card" style="border-color: var(--warning);">
+                <div class="alert alert-warning mb-4">
+                    <strong>Important:</strong> Since this app runs entirely in your browser without a cloud database, clearing your browser data will delete all your tests and history. Export a backup periodically!
+                </div>
+                <div class="grid-2 gap-4">
+                    <div>
+                        <h4 class="mb-2">Export Backup</h4>
+                        <p class="text-sm text-tertiary mb-4">Download all your questions, test attempts, and history as a single file.</p>
+                        <button class="btn btn-primary" onclick="exportFullBackup()">💾 Download Full Backup</button>
+                    </div>
+                    <div>
+                        <h4 class="mb-2">Restore Backup</h4>
+                        <p class="text-sm text-tertiary mb-4">Restore from a previous backup file. <strong>Warning:</strong> This will replace all current data.</p>
+                        <div style="display: flex; gap: var(--sp-2);">
+                            <input type="file" id="restore-input" accept=".json" class="form-input" style="flex: 1;" onchange="handleRestoreSelection(event)">
+                            <button class="btn btn-secondary" id="btn-restore" disabled onclick="confirmAndRestoreBackup()">Restore</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/import.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initImportPage);</script>
+</body>
+</html>

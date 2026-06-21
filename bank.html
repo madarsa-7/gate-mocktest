@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f1117">
+    <title>Question Bank · GATE DA 2027</title>
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <div class="page-container animate-fade-in">
+        <div class="section-header mt-4">
+            <h1 class="section-title"><span class="icon">📚</span> Question Bank Explorer</h1>
+        </div>
+
+        <div class="card mb-6">
+            <div class="flex gap-4 mb-4" style="flex-wrap: wrap;">
+                <div class="form-group" style="flex: 1; min-width: 250px; margin: 0;">
+                    <div style="position: relative;">
+                        <span style="position: absolute; left: var(--sp-3); top: 50%; transform: translateY(-50%); color: var(--text-tertiary);">🔍</span>
+                        <input type="text" id="search-input" class="form-input" placeholder="Search subjects, topics, or question text..." style="padding-left: var(--sp-8);">
+                    </div>
+                </div>
+            </div>
+            
+            <div id="bank-stats" class="grid-3 gap-4 mb-6">
+                <!-- Stats injected by JS -->
+            </div>
+        </div>
+
+        <div id="bank-explorer">
+            <!-- Content injected by JS -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/test-generator.js"></script>
+    <script src="js/bank.js"></script>
+</body>
+</html>

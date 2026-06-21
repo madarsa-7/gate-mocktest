@@ -1,0 +1,66 @@
+/* ═══════════════════════════════════════════════════════════
+   History Page Styles
+   ═══════════════════════════════════════════════════════════ */
+
+.history-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.history-card-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.history-card-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.history-test-name {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--sp-1);
+}
+
+.history-card-scores {
+  text-align: right;
+}
+
+.history-score {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--sp-1);
+}
+
+.history-meta {
+  font-size: var(--fs-xs);
+}
+
+.history-card-actions {
+  display: flex;
+  gap: var(--sp-2);
+  border-top: 1px solid var(--border-secondary);
+  padding-top: var(--sp-3);
+}
+
+@media (max-width: 768px) {
+  .history-card-main {
+    flex-direction: column;
+  }
+
+  .history-card-scores {
+    text-align: left;
+  }
+
+  .history-card-actions {
+    flex-wrap: wrap;
+  }
+}

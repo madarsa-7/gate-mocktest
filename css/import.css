@@ -1,0 +1,168 @@
+/* ═══════════════════════════════════════════════════════════
+   Import Page Styles
+   ═══════════════════════════════════════════════════════════ */
+
+/* Drop Zone */
+.drop-zone {
+  border: 2px dashed var(--border-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--sp-12) var(--sp-8);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  background: var(--bg-secondary);
+  position: relative;
+}
+
+.drop-zone:hover {
+  border-color: var(--primary);
+  background: var(--primary-glow);
+}
+
+.drop-zone.drag-over {
+  border-color: var(--primary);
+  background: var(--primary-glow);
+  transform: scale(1.01);
+  box-shadow: var(--shadow-glow);
+}
+
+.drop-zone-icon {
+  font-size: 3rem;
+  margin-bottom: var(--sp-4);
+  display: block;
+}
+
+.drop-zone-text {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+  margin-bottom: var(--sp-2);
+}
+
+.drop-zone-hint {
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+}
+
+/* Import Results */
+.import-result {
+  display: flex;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  border-radius: var(--radius-lg);
+  margin-top: var(--sp-4);
+}
+
+.import-result-success {
+  background: var(--success-bg);
+  border: 1px solid var(--success);
+}
+
+.import-result-error {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+}
+
+.import-result-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.import-result-success .import-result-icon {
+  background: var(--success);
+  color: white;
+}
+
+.import-result-error .import-result-icon {
+  background: var(--danger);
+  color: white;
+}
+
+.import-result-content {
+  flex: 1;
+}
+
+.import-result-content h4 {
+  margin-bottom: var(--sp-1);
+}
+
+.import-result-content p {
+  color: var(--text-primary);
+}
+
+.import-warnings,
+.import-duplicates {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+}
+
+.import-warnings summary,
+.import-duplicates summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-weight: var(--fw-medium);
+}
+
+.import-warnings ul,
+.import-duplicates ul {
+  margin-top: var(--sp-2);
+  padding-left: var(--sp-4);
+  color: var(--text-secondary);
+}
+
+.error-list li {
+  color: var(--danger);
+  margin-bottom: var(--sp-1);
+}
+
+.warning-list li {
+  color: var(--warning);
+  margin-bottom: var(--sp-1);
+}
+
+/* Banks Summary */
+.banks-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+}
+
+/* Banks List */
+.banks-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.bank-card .card-header {
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.bank-stats {
+  margin-top: var(--sp-2);
+}
+
+.bank-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+@media (max-width: 768px) {
+  .banks-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .drop-zone {
+    padding: var(--sp-8) var(--sp-4);
+  }
+}

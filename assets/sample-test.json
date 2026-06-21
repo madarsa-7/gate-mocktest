@@ -1,0 +1,163 @@
+{
+  "testName": "GATE DA Sample Mock Test",
+  "duration": 180,
+  "totalMarks": 100,
+  "description": "Sample mock test demonstrating all question types (MCQ, MSQ, NAT)",
+  "questions": [
+    {
+      "id": 1,
+      "type": "MCQ",
+      "subject": "Machine Learning",
+      "topic": "Regression",
+      "marks": 1,
+      "negative": 0.33,
+      "question": "Which of the following is a supervised learning algorithm?",
+      "options": [
+        "Linear Regression",
+        "K-Means Clustering",
+        "DBSCAN",
+        "Apriori"
+      ],
+      "answer": "Linear Regression",
+      "explanation": "Linear Regression is a supervised learning algorithm that predicts a continuous target variable based on one or more input features. K-Means, DBSCAN are unsupervised clustering algorithms, and Apriori is for association rule mining."
+    },
+    {
+      "id": 2,
+      "type": "MCQ",
+      "subject": "Machine Learning",
+      "topic": "Classification",
+      "marks": 2,
+      "negative": 0.66,
+      "question": "In a binary classification problem, if the decision boundary of a classifier is a hyperplane, which of the following classifiers is most likely being used?",
+      "options": [
+        "Decision Tree",
+        "Support Vector Machine (Linear Kernel)",
+        "Random Forest",
+        "K-Nearest Neighbors"
+      ],
+      "answer": "Support Vector Machine (Linear Kernel)",
+      "explanation": "A linear SVM finds a hyperplane that maximally separates the two classes. Decision Trees create axis-aligned rectangular boundaries, Random Forest combines multiple trees, and KNN uses distance-based local decisions."
+    },
+    {
+      "id": 3,
+      "type": "MCQ",
+      "subject": "Probability & Statistics",
+      "topic": "Probability Distributions",
+      "marks": 1,
+      "negative": 0.33,
+      "question": "For a standard normal distribution Z ~ N(0,1), what is P(Z ≤ 0)?",
+      "options": [
+        "0",
+        "0.25",
+        "0.5",
+        "1"
+      ],
+      "answer": "0.5",
+      "explanation": "The standard normal distribution is symmetric about its mean (0). Therefore, exactly half of the probability mass lies below 0, giving P(Z ≤ 0) = 0.5."
+    },
+    {
+      "id": 4,
+      "type": "MSQ",
+      "subject": "Data Structures",
+      "topic": "Trees",
+      "marks": 2,
+      "question": "Which of the following are self-balancing Binary Search Trees? (Select all that apply)",
+      "options": [
+        "AVL Tree",
+        "Red-Black Tree",
+        "Binary Heap",
+        "B-Tree",
+        "Splay Tree"
+      ],
+      "answer": ["AVL Tree", "Red-Black Tree", "Splay Tree"],
+      "explanation": "AVL Tree, Red-Black Tree, and Splay Tree are all self-balancing BSTs. Binary Heap is not a BST (it's a complete binary tree with heap property). B-Tree is a balanced tree but not a binary tree."
+    },
+    {
+      "id": 5,
+      "type": "NAT",
+      "subject": "Engineering Mathematics",
+      "topic": "Linear Algebra",
+      "marks": 1,
+      "question": "What is the determinant of the matrix [[1, 2], [3, 4]]?",
+      "answer": -2,
+      "explanation": "det([[1,2],[3,4]]) = (1×4) - (2×3) = 4 - 6 = -2"
+    },
+    {
+      "id": 6,
+      "type": "MCQ",
+      "subject": "Algorithms",
+      "topic": "Sorting",
+      "marks": 1,
+      "negative": 0.33,
+      "question": "What is the worst-case time complexity of QuickSort?",
+      "options": [
+        "O(n log n)",
+        "O(n²)",
+        "O(n)",
+        "O(log n)"
+      ],
+      "answer": "O(n²)",
+      "explanation": "QuickSort has a worst-case time complexity of O(n²), which occurs when the pivot selection consistently results in the most unbalanced partitions (e.g., already sorted array with first/last element as pivot)."
+    },
+    {
+      "id": 7,
+      "type": "NAT",
+      "subject": "Probability & Statistics",
+      "topic": "Expectation",
+      "marks": 2,
+      "question": "A fair six-sided die is rolled twice. What is the expected value of the sum of the two rolls?",
+      "answer": 7,
+      "explanation": "E[X₁ + X₂] = E[X₁] + E[X₂] = 3.5 + 3.5 = 7. The expected value of a single fair die roll is (1+2+3+4+5+6)/6 = 3.5."
+    },
+    {
+      "id": 8,
+      "type": "MCQ",
+      "subject": "DBMS",
+      "topic": "Normalization",
+      "marks": 2,
+      "negative": 0.66,
+      "question": "A relation R(A, B, C, D) with functional dependencies {A → B, B → C, C → D}. What is the highest normal form of R?",
+      "options": [
+        "1NF",
+        "2NF",
+        "3NF",
+        "BCNF"
+      ],
+      "answer": "2NF",
+      "explanation": "The candidate key is {A}. There are no partial dependencies (since the key is a single attribute), so it's in 2NF. However, there's a transitive dependency A → B → C → D, so it's not in 3NF."
+    },
+    {
+      "id": 9,
+      "type": "MCQ",
+      "subject": "Programming",
+      "topic": "Python",
+      "marks": 1,
+      "negative": 0.33,
+      "question": "What is the output of: print(type(lambda x: x).__name__)?",
+      "options": [
+        "lambda",
+        "function",
+        "NoneType",
+        "type"
+      ],
+      "answer": "function",
+      "explanation": "In Python, lambda expressions create function objects. The type of a lambda is 'function', same as any function defined with def."
+    },
+    {
+      "id": 10,
+      "type": "MSQ",
+      "subject": "Machine Learning",
+      "topic": "Regularization",
+      "marks": 2,
+      "question": "Which of the following statements about L1 and L2 regularization are TRUE?",
+      "options": [
+        "L1 regularization can produce sparse models",
+        "L2 regularization is also known as Ridge regression",
+        "L1 regularization uses the squared magnitude of coefficients as penalty",
+        "L2 regularization tends to distribute weights evenly"
+      ],
+      "answer": ["L1 regularization can produce sparse models", "L2 regularization is also known as Ridge regression", "L2 regularization tends to distribute weights evenly"],
+      "explanation": "L1 (Lasso) produces sparse models by driving some weights to exactly zero. L2 (Ridge) uses squared magnitude as penalty and distributes weights more evenly. The third option is incorrect — L1 uses absolute magnitude, not squared."
+    }
+  ]
+}

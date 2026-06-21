@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GATE DA 2027 Mock Test Platform — Practice with AI-generated questions, track your progress, and ace the exam.">
+    <meta name="theme-color" content="#0f1117">
+    <title>GATE DA 2027 · Mock Test Platform</title>
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Recovery Banner -->
+    <div id="recovery-banner" class="hidden" style="position:fixed; top: var(--nav-height); left:0; right:0; z-index:50; padding: var(--sp-3) var(--sp-6);"></div>
+
+    <div class="page-container">
+        <!-- Hero -->
+        <div class="dashboard-hero animate-fade-in-up">
+            <h1>GATE DA 2027</h1>
+            <p>Mock Test Preparation Platform</p>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="quick-action-btn animate-fade-in-up delay-1" onclick="openQuickTestModal()" id="btn-start-test">
+                <span class="action-icon">🚀</span>
+                <span class="action-label">Start Mock Test</span>
+            </button>
+            <a href="import.html" class="quick-action-btn animate-fade-in-up delay-2" id="btn-import">
+                <span class="action-icon">📥</span>
+                <span class="action-label">Import Questions</span>
+            </a>
+            <a href="history.html" class="quick-action-btn animate-fade-in-up delay-3" id="btn-history">
+                <span class="action-icon">📋</span>
+                <span class="action-label">Test History</span>
+            </a>
+            <a href="analytics.html" class="quick-action-btn animate-fade-in-up delay-4" id="btn-analytics">
+                <span class="action-icon">📊</span>
+                <span class="action-label">Analytics</span>
+            </a>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title"><span class="icon">📈</span> Overview</h2>
+            </div>
+            <div class="grid-4" id="dashboard-stats">
+                <!-- Filled by JS -->
+            </div>
+        </section>
+
+        <!-- Two Column: Bank Overview + Recent Tests -->
+        <div class="grid-2">
+            <!-- Question Bank Overview -->
+            <section class="section">
+                <div class="section-header">
+                    <h3 class="section-title"><span class="icon">📚</span> Question Bank</h3>
+                    <a href="bank.html" class="btn btn-sm btn-secondary">Explorer →</a>
+                </div>
+                <div class="card" id="bank-overview">
+                    <!-- Filled by JS -->
+                </div>
+            </section>
+
+            <!-- Recent Tests -->
+            <section class="section">
+                <div class="section-header">
+                    <h3 class="section-title"><span class="icon">🕐</span> Recent Tests</h3>
+                    <a href="history.html" class="btn btn-sm btn-secondary">View All</a>
+                </div>
+                <div class="card" id="recent-tests" style="padding: 0; overflow: hidden;">
+                    <!-- Filled by JS -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Quick Test Generation Modal -->
+    <div class="modal-overlay" id="quick-test-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">🚀 Generate Mock Test</h3>
+                <button class="modal-close" onclick="closeQuickTestModal()">×</button>
+            </div>
+            <div class="modal-body" id="quick-test-form">
+                <!-- Filled by JS -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeQuickTestModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="startQuickTest()" id="btn-start-quick-test">▶ Start Test</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts (order matters: dependencies first) -->
+    <script src="js/db.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/test-generator.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
